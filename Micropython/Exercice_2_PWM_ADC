@@ -36,14 +36,11 @@ ZELDA = [
     (698, 300), (698, 150), (698, 150), (784, 150), (880, 600), (0, 300)
 ]
 
+# Fonction appelée périodiquement par le timer ADC
 # Lecture de l'ADC pour ajuster le rapport cyclique (volume) du PWM
-def Mesurer():
+def callback_adc(t):
     Mesure = int(Valeur.read_u16()/30)
     PWMSound.duty_u16(Mesure)
-    
-# Fonction appelée périodiquement par le timer ADC
-def callback_adc(t):
-    Mesurer()
 
 # Interruption bouton : change de musique (0 ou 1) avec anti-rebond de 500 ms
 def isr_bouton(pin):
