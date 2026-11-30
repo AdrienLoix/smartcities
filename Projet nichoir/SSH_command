@@ -12,5 +12,12 @@ mosquitto_sub -h localhost -t "testAdriSam" -v
 
 
 ----------Commandes utiles :
-sudo poweroff
-sudo reboot 
+sudo poweroff // Eteindre
+sudo reboot   // Redémarrer
+
+Gestion de fichiers
+cd /home/sam    //dossier du projet avec code récup photo
+
+mosquitto_sub -h localhost -t "testAdriSam" -C 1 > photo.jpg // Test récup photo 
+ls -lh photo.jpg //Download photo
+
