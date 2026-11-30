@@ -13,6 +13,7 @@ mosquitto_sub -h localhost -t "testAdriSam" -v
 ----------(Test récup photo directement PAS TOUCHE SAMUEL)----------
 mosquitto_sub -h localhost -t "testAdriSam" -C 1 > photo.jpg
 scp sam@192.168.2.108:/home/sam/photo.jpg "C:\Users\Adrir\Desktop\photo_out\photo.jpg"
+cd /home/sam/nichoir/static/images/ --------- EMPLACEMENT PHOTO
 
 ----------(MariaDB)----------
 sudo systemctl enable --now mariadb //fait en sorte que le Serveur DB redémarre automatiquement à xhaque coupure de courant ou allumage
