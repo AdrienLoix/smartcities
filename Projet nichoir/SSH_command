@@ -10,7 +10,10 @@ azerty123
 sudo systemctl start mosquitto
 mosquitto_sub -h localhost -t "testAdriSam" -v
 
-----------(Test récup photo directement PAS TOUCHE SAMUEL)----------
+----------(Code recup photo)----------
+python3 ~/nichoir/mqtt_listener.py // activer programme raspberry
+
+----------(Test PAS TOUCHE SAMUEL)----------
 mosquitto_sub -h localhost -t "testAdriSam" -C 1 > photo.jpg
 scp sam@192.168.2.108:/home/sam/photo.jpg "C:\Users\Adrir\Desktop\photo_out\photo.jpg"
 cd /home/sam/nichoir/static/images/ --------- EMPLACEMENT PHOTO
