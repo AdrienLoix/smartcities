@@ -31,7 +31,11 @@ Fréquence = 1/(70us/27) = 385 714Hz = 400KHz Fast Mode
 4. Visualiser les ACK
 <img width="800" height="480" alt="bmp_25_003" src="https://github.com/user-attachments/assets/03424fd6-6ec0-4120-80f3-acca411c4a6a" />
 
-Voici une autre mesure effectué, nous pouvons visualiser les bits ACK. Il s'agit des trois signaux qui ne sont pas exactement à 0V, mais a une tension d'environ 0.3V.
+Adresse de la transmission (les 7 premiers bits envoyés uniquement): 0x3E
+Adresse dans la librairie 1602 : 0x3E
+L'adresse correspond bien
+
+Nous pouvons directement visualiser les bits ACK. Il s'agit des trois signaux qui ne sont pas exactement à 0V, mais a une tension d'environ 0.3V.
 
 Le ACK est un bit envoyé par l'esclave sur le bus pour confirmer la réception des messages.
 
