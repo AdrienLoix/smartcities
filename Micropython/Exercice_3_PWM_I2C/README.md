@@ -10,6 +10,7 @@ Fréquence calcul : 1/1ms = 1KHz
 Rapport cyclique : Quasiment de 50%, mais si on regarde bien, nous pouvons voir qu'il est légèrement inférieur.
 
 5. Analyse des cas limites :
+
 // REFAIRE MESURE MAXIMUM (fichier corrompu)
 <img width="800" height="480" alt="bmp_23_002" src="https://github.com/user-attachments/assets/6fbae428-1f25-4eb9-b81f-ecdad2e6d662" />
 
@@ -18,6 +19,7 @@ Non, le signal n'est jamais complètement lisse en 0V ou en 3.3V. Cela est du au
 
 --Exercice 2
 2 et 3.
+
 <img width="800" height="480" alt="bmp_25_000" src="https://github.com/user-attachments/assets/7d2069f1-b34d-4b1d-8d46-d1b1492f1b0e" />
 
 Ici, pour estimer la fréquence de transmission, il faut d'abord compter le nombre d'impulsion envoyés au total et sur combien de temps s'étend la transmission complète.
