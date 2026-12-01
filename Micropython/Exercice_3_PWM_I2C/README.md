@@ -1,6 +1,6 @@
 --Exercice 1
 4. Validation de la fonction de transfert
-[bmp_23_001.bmp](https://github.com/user-attachments/files/35695130/bmp_23_001.bmp)
+<img width="800" height="480" alt="bmp_23_001" src="https://github.com/user-attachments/assets/6d616328-2dd1-43fe-bcaf-cd923777b663" />
 Mesure effectuée pour environ la moitié de la tension d'alimentation de référence (1.65V pour une logique de 3.3V)
 
 Fréquence : Distance entre deux signaux : 1ms
@@ -10,14 +10,14 @@ Rapport cyclique : Quasiment de 50%, mais si on regarde bien, nous pouvons voir 
 
 5. Analyse des cas limites :
 // REFAIRE MESURE MAXIMUM (fichier corrompu)
-[bmp_23_002.bmp](https://github.com/user-attachments/files/35695338/bmp_23_002.bmp)
+<img width="800" height="480" alt="bmp_23_002" src="https://github.com/user-attachments/assets/6fbae428-1f25-4eb9-b81f-ecdad2e6d662" />
 
 Non, le signal n'est jamais complètement lisse en 0V ou en 3.3V. Cela est du aux parasites de l'ADC qui mesure le potentiomètre.
 
 
 --Exercice 2
 2 et 3.
-[bmp_25_000.bmp](https://github.com/user-attachments/files/35695548/bmp_25_000.bmp)
+<img width="800" height="480" alt="bmp_25_000" src="https://github.com/user-attachments/assets/7d2069f1-b34d-4b1d-8d46-d1b1492f1b0e" />
 
 Ici, pour estimer la fréquence de transmission, il faut d'abord compter le nombre d'impulsion envoyés au total et sur combien de temps s'étend la transmission complète.
 
@@ -26,7 +26,7 @@ Ici, pour estimer la fréquence de transmission, il faut d'abord compter le nomb
 Fréquence = 1/(70us/27) = 385 714Hz = 400KHz Fast Mode
 
 4. Visualiser les ACK
-[bmp_25_003.bmp](https://github.com/user-attachments/files/35695769/bmp_25_003.bmp)
+<img width="800" height="480" alt="bmp_25_003" src="https://github.com/user-attachments/assets/03424fd6-6ec0-4120-80f3-acca411c4a6a" />
 
 Voici une autre mesure effectué, nous pouvons visualiser les bits ACK. Il s'agit des trois signaux qui ne sont pas exactement à 0V, mais a une tension d'environ 0.3V.
 
