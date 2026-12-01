@@ -1,6 +1,7 @@
 --Exercice 1
 4. Validation de la fonction de transfert
 <img width="800" height="480" alt="bmp_23_001" src="https://github.com/user-attachments/assets/6d616328-2dd1-43fe-bcaf-cd923777b663" />
+
 Mesure effectuée pour environ la moitié de la tension d'alimentation de référence (1.65V pour une logique de 3.3V)
 
 Fréquence : Distance entre deux signaux : 1ms
