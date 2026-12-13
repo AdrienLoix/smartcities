@@ -1,14 +1,15 @@
+#include "secrets.h"  // copier secrets.example.h en secrets.h et le remplir
 #include <WiFi.h>
 #include <PubSubClient.h>
 #include "M5TimerCAM.h"
 #include <time.h>
 
 // 1. Configuration Wi-Fi
-const char* ssid = "Jimmy Neutron";
-const char* password = "Diodezener";
+const char* ssid = WIFI_SSID;       // défini dans secrets.h
+const char* password = WIFI_PASSWORD; // défini dans secrets.h
 
 // 2. Configuration MQTT
-const char* mqtt_server = "10.243.218.124";  // L'adresse de ton Raspberry Pi //10.243.218.124 // 192.168.56.124
+const char* mqtt_server = MQTT_SERVER;   // adresse du Raspberry Pi, définie dans secrets.h  // L'adresse de ton Raspberry Pi 
 
 WiFiClient espClient;
 PubSubClient client(espClient);

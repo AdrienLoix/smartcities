@@ -1,13 +1,14 @@
+#include "secrets.h"  // copier secrets.example.h en secrets.h et le remplir
 #include <WiFi.h>
 #include <PubSubClient.h>
 #include "M5TimerCAM.h"
 
 // 1. Configuration Wi-Fi
-const char* ssid = "electroProjectWifi";
-const char* password = "B1MesureEnv";
+const char* ssid = WIFI_SSID;       // défini dans secrets.h
+const char* password = WIFI_PASSWORD; // défini dans secrets.h
 
 // 2. Configuration MQTT
-const char* mqtt_server = "192.168.2.108";  // L'adresse du Raspberry Pi
+const char* mqtt_server = MQTT_SERVER;   // adresse du Raspberry Pi, définie dans secrets.h  // L'adresse du Raspberry Pi
 
 WiFiClient espClient;
 PubSubClient client(espClient);
@@ -70,21 +71,19 @@ void loop() {
     reconnect();
   }
   client.loop();
-
-  // 1. Lecture et envoi du niveau de batterie (en millivolts -> Volts)
-  float tensionBatterie = TimerCAM.Power.getBatteryVoltage() / 1000.0;
-  String batStr = String(tensionBatterie, 2);
-  client.publish("nichoir/batterie", batStr.c_str());
-  Serial.printf("Batterie envoyée : %s V\n", batStr.c_str());
-
-  // 2. Capture et envoi de la photo en binaire brut
   Serial.println("Photo !");
+
   if (TimerCAM.Camera.get()) {
+    Serial.printf("Image capturée avec succès !\n");
+    int A = TimerCAM.Camera.fb->width;
+    int B = TimerCAM.Camera.fb->height;
     size_t C = TimerCAM.Camera.fb->len;
     uint8_t* D = TimerCAM.Camera.fb->buf;
-
-    Serial.printf("Taille de l'image : %zu octets\n", C);
-    bool succes = client.publish("nichoir/image", D, C);
+    
+    Serial.printf("Dimensions : %d x %d\n", A, B);
+    Serial.printf("Taille de l'image (C) : %zu octets\n", C);
+    Serial.printf("Adresse mémoire (D) : %p\n", (void*)D);
+   bool succes = client.publish("testAdriSam", D, C);
     if (succes) {
       Serial.println("-> Publication MQTT réussie !");
     } else {

@@ -1,0 +1,20 @@
+# Identifiants et mots de passe : ne jamais les publier
+secrets.h
+config.py
+
+# Fichiers générés
+__pycache__/
+*.pyc
+logs.txt
+static/images/
+captures/
+
+# FreeCAD (sauvegardes automatiques)
+*.FCBak
+*.FCStd1
+
+# Système / éditeurs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

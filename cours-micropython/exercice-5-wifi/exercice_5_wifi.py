@@ -4,13 +4,12 @@ from utime import sleep
 import network
 import ntptime
 from machine import Pin, RTC, PWM
+from config import WIFI_SSID, WIFI_PASSWORD  # voir config.example.py
 
 wifi = network.WLAN(network.WLAN.IF_STA)
 wifi.active(True)
 
-mdp = "Diodezener"
-nom = "Jimmy Neutron"
-wifi.connect(nom, mdp)
+wifi.connect(WIFI_SSID, WIFI_PASSWORD)
 
 motor_pos = 4000
 A = 1999

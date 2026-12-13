@@ -1,11 +1,12 @@
+#include "secrets.h"  // copier secrets.example.h en secrets.h et le remplir
 #include <WiFi.h>
 #include <PubSubClient.h>
 #include "M5TimerCAM.h"
 #include <time.h>
 
 // 1. Configuration Wi-Fi
-const char* ssid = "electroProjectWifi";
-const char* password = "B1MesureEnv";
+const char* ssid = WIFI_SSID;       // défini dans secrets.h
+const char* password = WIFI_PASSWORD; // défini dans secrets.h
 
 WiFiClient espClient;
 PubSubClient client(espClient);
