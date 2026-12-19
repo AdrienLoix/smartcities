@@ -45,22 +45,26 @@ bool demanderHeureMqtt(int timeoutMs = 5000) {
 
 void WifiConnect() {
   if (WiFi.status() != WL_CONNECTED) {
+
+    client.setServer(mqtt_server, 1883);
     client.setSocketTimeout(30);
     client.setKeepAlive(30);
+    client.setBufferSize(32768);
 
-    // Connexion au Wi-Fi
-    //Serial.print("Connexion à ");
-    //Serial.println(ssid);
+    WiFi.mode(WIFI_STA);
+    WiFi.setSleep(false);
     WiFi.begin(ssid, password);
 
-    while (WiFi.status() != WL_CONNECTED) {
+    int timer = millis();
+    while (WiFi.status() != WL_CONNECTED && timer <= (millis() + 5000)) {
       delay(1);
     }
 
-    client.setServer(mqtt_server, 1883);
-
     if (client.connect("TimerCam_Client")) {
-      client.publish("testAdriSam", "ESP32 connecté !");
+      char ipMsg[32];
+      IPAddress IP = WiFi.localIP();
+      snprintf(ipMsg, sizeof(ipMsg), "ESP32_connected IP : %s", IP.toString().c_str());
+      client.publish("testAdriSam", ipMsg);
     }
 
     //Serial.print("\nWiFi connecté. IP de l'ESP32 : ");
