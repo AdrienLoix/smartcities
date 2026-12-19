@@ -1,0 +1,149 @@
+#include <WiFi.h>
+#include <PubSubClient.h>
+#include "M5TimerCAM.h"
+#include <time.h>
+
+// 1. Configuration Wi-Fi
+const char* ssid = "Jimmy Neutron";
+const char* password = "Diodezener";
+
+// 2. Configuration MQTT
+const char* mqtt_server = "10.243.218.124";  // L'adresse de ton Raspberry Pi //10.243.218.124 // 192.168.56.124
+
+WiFiClient espClient;
+PubSubClient client(espClient);
+
+struct tm t;
+int IRS_sw = 0;  //0 = ? 1 = ?
+int heure = 0, minute = 0, seconde = 0;
+
+String heureMqtt = "";
+
+void onMqttMessage(char* topic, byte* payload, unsigned int length) {
+  if (String(topic) != "nichoir/heure/reponse") return;
+
+  heureMqtt = "";
+  for (unsigned int i = 0; i < length; i++) {
+    heureMqtt += (char)payload[i];
+  }
+  heureMqtt.trim();
+}
+
+bool demanderHeureMqtt(int timeoutMs = 5000) {
+  heureMqtt = "";
+  client.setCallback(onMqttMessage);
+  client.subscribe("nichoir/heure/reponse");
+  client.publish("nichoir/heure", "H?");
+
+  unsigned long debut = millis();
+  while (heureMqtt == "" && millis() - debut < (unsigned long)timeoutMs) {
+    client.loop();
+    delay(1);
+  }
+  return heureMqtt != "";
+}
+
+void WifiConnect() {
+  if (WiFi.status() != WL_CONNECTED) {
+    client.setSocketTimeout(30);
+    client.setKeepAlive(30);
+
+    // Connexion au Wi-Fi
+    //Serial.print("Connexion à ");
+    //Serial.println(ssid);
+    WiFi.begin(ssid, password);
+
+    while (WiFi.status() != WL_CONNECTED) {
+      delay(1);
+    }
+
+    client.setServer(mqtt_server, 1883);
+
+    if (client.connect("TimerCam_Client")) {
+      client.publish("testAdriSam", "ESP32 connecté !");
+    }
+
+    //Serial.print("\nWiFi connecté. IP de l'ESP32 : ");
+    //Serial.println(WiFi.localIP());
+    TimerCAM.Power.setLed(255);
+  }
+}
+
+void setup() {
+
+  int PWR_MOSFET = 33;
+  pinMode(PWR_MOSFET, OUTPUT);
+  digitalWrite(PWR_MOSFET, HIGH);
+
+  int Release_PIR = 13;
+  int Lock_PIR = 4;
+  pinMode(Lock_PIR, OUTPUT);
+  pinMode(Release_PIR, OUTPUT);
+
+  TimerCAM.begin(true);
+  bool RTC_wakeUp = TimerCAM.Rtc.getIRQstatus();
+  TimerCAM.Rtc.clearIRQ();
+
+  TimerCAM.Power.setLed(10);
+  //Serial.begin(115200);
+
+  if (TimerCAM.Rtc.getVoltLow()) {
+    WifiConnect();
+    if (demanderHeureMqtt()) {
+      // Format attendu : "YYYY-MM-DD HH:MM:SS"
+      int annee = heureMqtt.substring(0, 4).toInt();
+      int mois = heureMqtt.substring(5, 7).toInt();
+      int jour = heureMqtt.substring(8, 10).toInt();
+      heure = heureMqtt.substring(11, 13).toInt();
+      minute = heureMqtt.substring(14, 16).toInt();
+      seconde = heureMqtt.substring(17, 19).toInt();
+
+      rtc_datetime_t dt;
+      dt.date.year = annee;
+      dt.date.month = mois;
+      dt.date.date = jour;
+      dt.time.hours = heure;
+      dt.time.minutes = minute;
+      dt.time.seconds = seconde;
+      TimerCAM.Rtc.setDateTime(&dt);
+    }
+  }
+
+  int WakeUpHour = 15;
+  int WakeUpMin = 12;
+  TimerCAM.Rtc.setAlarmIRQ(WakeUpHour, WakeUpMin);
+
+  if (RTC_wakeUp) {
+    WifiConnect();
+    client.publish("testAdriSam", "Reveil via RTC");
+    delay(150);
+
+    char rtcMsg[32];
+    rtc_time_t RTC = TimerCAM.Rtc.getTime();
+    snprintf(rtcMsg, sizeof(rtcMsg), "RTC %dh%dm%ds", RTC.hours, RTC.minutes, RTC.seconds);
+    client.publish("testAdriSam", rtcMsg);
+
+    digitalWrite(Release_PIR, HIGH);
+
+  } else {
+
+    digitalWrite(Lock_PIR, HIGH);
+    WifiConnect();
+    digitalWrite(Lock_PIR, LOW);
+    TimerCAM.Rtc.setAlarmIRQ(5);  //300
+    client.publish("testAdriSam", "PYR");
+
+    char rtcMsg[32];
+    rtc_time_t RTC = TimerCAM.Rtc.getTime();
+    snprintf(rtcMsg, sizeof(rtcMsg), "RTC %dh%dm%ds", RTC.hours, RTC.minutes, RTC.seconds);
+    client.publish("testAdriSam", rtcMsg);
+  }
+  client.publish("testAdriSam", "------------");
+  delay(200);
+  TimerCAM.Power.setLed(0);
+  digitalWrite(PWR_MOSFET, LOW);
+  TimerCAM.Power.powerOff();
+}
+
+void loop() {
+}
