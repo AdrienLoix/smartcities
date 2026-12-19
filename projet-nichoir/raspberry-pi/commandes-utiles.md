@@ -15,6 +15,7 @@ ssh <utilisateur>@<ip-du-pi>
 ```bash
 sudo systemctl start mosquitto                     # démarrer le broker
 mosquitto_sub -h localhost -t "testAdriSam" -v     # écouter les messages de test
+mosquitto_sub -h localhost -p 1883 -t "#" -v       # écouter tous les messages
 ```
 
 ## Récupérer les photos
